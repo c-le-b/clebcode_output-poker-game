@@ -1,0 +1,21 @@
+{
+  "name": "casino-suite",
+  "version": "1.0.0",
+  "description": "Play-money casino game suite (Roulette, Blackjack, Baccarat, Craps, Video Poker). Local use only.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "test": "node tests/run.js"
+  },
+  "engines": {
+    "node": ">=18 <23"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "dotenv": "^17.4.2",
+    "express": "^4.22.2"
+  },
+  "license": "MIT",
+  "private": true
+}

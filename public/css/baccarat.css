@@ -1,0 +1,22 @@
+.bacc-hands{display:flex;justify-content:center;align-items:flex-start;gap:40px;margin-top:10px}
+.bacc-vs{align-self:center;font-weight:900;color:var(--gold);font-size:20px;opacity:.7}
+.bacc-bets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:720px;margin:8px auto 0;width:100%}
+.bacc-side{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:480px;margin:0 auto;width:100%}
+.bbet{border-radius:12px;padding:14px;text-align:center;cursor:pointer;position:relative;
+  border:2px solid rgba(231,200,116,.4);background:rgba(0,0,0,.25);transition:box-shadow .1s, transform .06s}
+.bbet:hover{box-shadow:0 0 0 2px var(--gold)}
+.bbet.player{background:rgba(30,90,168,.28);border-color:#4a86d6}
+.bbet.banker{background:rgba(139,26,26,.3);border-color:#d65a4a}
+.bbet.tie{background:rgba(14,122,78,.3);border-color:#3fe08a}
+.bbet.side{padding:10px}
+.bbet.win{animation:cellWin 1.2s ease}
+.bbet .bt{font-weight:900;font-size:18px;letter-spacing:1px}
+.bbet .pay{font-size:11px;color:var(--muted)}
+.bbet .amt{font-weight:800;color:#eafff2;margin-top:6px;min-height:18px}
+@keyframes cellWin{0%,100%{box-shadow:0 0 0 2px var(--gold)}50%{box-shadow:0 0 22px 5px var(--gold)}}
+.roadmap{margin-top:14px}
+.beads{display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,20px);gap:3px;overflow-x:auto;padding:4px;
+  background:rgba(0,0,0,.25);border-radius:8px;min-height:130px}
+.bead{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff}
+.bead.player{background:#1e5aa8}.bead.banker{background:#8b1a1a}.bead.tie{background:#0e7a4e}
+.total-bet{font-size:14px;color:var(--muted)}.total-bet b{color:#eafff2;font-size:18px}

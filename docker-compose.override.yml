@@ -1,0 +1,11 @@
+# Drop this file next to your existing docker-compose.yml.
+# Docker Compose automatically merges *.override.yml, so you don't have to edit
+# the original. It sets the public subpath the app is mounted under.
+#
+#   docker compose up -d --build
+#
+# To serve at the domain ROOT again, set BASE_PATH: "" (or delete this file).
+services:
+  casino:
+    environment:
+      BASE_PATH: "/claude-poker"

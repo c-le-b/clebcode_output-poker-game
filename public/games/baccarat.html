@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baccarat — Lucky Felt</title>
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/table.css">
+<link rel="stylesheet" href="/css/baccarat.css">
+</head>
+<body>
+<div class="stage">
+  <div class="subnav"><span class="title">🀄 Baccarat</span><span class="muted">Punto Banco · Banker 5% commission · Tie 8:1</span></div>
+  <div class="panel felt table-stage" id="table">
+    <div class="bacc-hands">
+      <div class="hand-area"><div class="hand-label" style="color:#6db4ff">Player</div>
+        <div class="hand-row" id="playerCards"></div><div class="hand-val" id="playerVal"></div></div>
+      <div class="bacc-vs">VS</div>
+      <div class="hand-area"><div class="hand-label" style="color:#ff8a6d">Banker</div>
+        <div class="hand-row" id="bankerCards"></div><div class="hand-val" id="bankerVal"></div></div>
+    </div>
+    <div class="result-banner" id="banner"></div>
+
+    <div class="bacc-bets">
+      <div class="bbet player" data-bet="player"><div class="bt">PLAYER</div><div class="pay">1 : 1</div><div class="amt" id="amt-player">$0</div></div>
+      <div class="bbet tie" data-bet="tie"><div class="bt">TIE</div><div class="pay">8 : 1</div><div class="amt" id="amt-tie">$0</div></div>
+      <div class="bbet banker" data-bet="banker"><div class="bt">BANKER</div><div class="pay">1 : 1 (−5%)</div><div class="amt" id="amt-banker">$0</div></div>
+    </div>
+    <div class="bacc-side">
+      <div class="bbet side" data-bet="playerPair"><div class="bt">P PAIR</div><div class="pay">11 : 1</div><div class="amt" id="amt-playerPair">$0</div></div>
+      <div class="bbet side" data-bet="bankerPair"><div class="bt">B PAIR</div><div class="pay">11 : 1</div><div class="amt" id="amt-bankerPair">$0</div></div>
+    </div>
+
+    <div class="bottombar">
+      <div class="chip-tray" id="chipTray"></div>
+      <div class="spacer" style="flex:1"></div>
+      <div class="total-bet">Total: <b id="totalBet">$0.00</b></div>
+      <button class="btn ghost" id="clearBtn">Clear</button>
+      <button class="btn" id="dealBtn">DEAL</button>
+    </div>
+
+    <div class="roadmap"><div class="hand-label">Bead Road</div><div class="beads" id="beads"></div></div>
+  </div>
+</div>
+<script src="/js/api.js"></script>
+<script src="/js/sound.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/chips.js"></script>
+<script src="/js/baccarat.js"></script>
+</body>
+</html>

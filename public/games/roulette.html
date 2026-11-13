@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roulette — Lucky Felt</title>
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/roulette.css">
+</head>
+<body>
+<div class="stage">
+  <div class="subnav"><span class="title">🎡 Roulette</span><span class="muted">European single-zero</span></div>
+
+  <div class="roulette-layout">
+    <div class="panel wheel-wrap">
+      <div class="wheel-stage">
+        <div class="wheel-pointer"></div>
+        <div class="wheel-rim"><svg class="wheel-svg" id="wheel" width="320" height="320" viewBox="0 0 320 320"></svg></div>
+        <div class="ball" id="ball"></div>
+      </div>
+      <div class="result-num" id="resultNum"></div>
+      <div class="muted" style="font-size:12px">RECENT</div>
+      <div class="history-strip" id="history"></div>
+    </div>
+
+    <div class="panel felt board" id="feltBoard">
+      <div class="board" id="board"></div>
+      <div class="rl-controls">
+        <div class="chip-tray" id="chipTray"></div>
+        <div class="spacer" style="flex:1"></div>
+        <div class="total-bet">Total bet: <b id="totalBet">$0.00</b></div>
+        <button class="btn ghost" id="clearBtn">Clear</button>
+        <button class="btn ghost" id="undoBtn">Undo</button>
+        <button class="btn" id="spinBtn">SPIN</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/sound.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/chips.js"></script>
+<script src="/js/roulette.js"></script>
+</body>
+</html>

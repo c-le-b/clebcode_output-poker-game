@@ -1,0 +1,73 @@
+/* ===== Video Poker — coin-op terminal look (intentionally NOT felt/gold) ===== */
+body.vp{background:#0a0a0c}
+.vp-cabinet{max-width:860px;margin:14px auto;background:linear-gradient(180deg,#20222a,#101116);
+  border:6px solid #2b2d36;border-radius:18px;padding:16px;
+  box-shadow:0 20px 60px rgba(0,0,0,.7), inset 0 0 0 2px #000}
+.vp-screen{background:#05060a;border:3px solid #000;border-radius:10px;padding:12px;
+  box-shadow:inset 0 0 40px rgba(0,0,0,.9)}
+
+/* game-select */
+.vp-select{display:flex;gap:10px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.vp-select button{font-family:'Courier New',monospace;font-weight:800;letter-spacing:1px;
+  background:#14161d;color:#ffb020;border:2px solid #3a3d48;border-radius:8px;padding:12px 16px;cursor:pointer;
+  text-transform:uppercase;font-size:14px;box-shadow:inset 0 0 12px rgba(0,0,0,.6);transition:all .12s}
+.vp-select button.active{color:#0a0a0c;background:linear-gradient(180deg,#ffcf4a,#ff9d20);border-color:#ffcf4a;
+  box-shadow:0 0 18px rgba(255,170,40,.6)}
+
+/* paytable */
+.paytable{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-weight:800;
+  color:#ffb020;font-size:13px;background:#0b0d13;border:2px solid #6a1b1b}
+.paytable th,.paytable td{padding:5px 8px;border:1px solid #241a10;text-align:right}
+.paytable td.rowname{text-align:left;color:#ffd76a;letter-spacing:.5px}
+.paytable th{color:#ff5252;font-size:12px;text-transform:uppercase;background:#160a0a}
+.paytable td.betcol.active{background:#3a2a06;color:#fff2b0}
+.paytable tr.win{background:#5a1414;animation:ledFlash .5s steps(2) 6}
+.paytable tr.win td{color:#fff}
+@keyframes ledFlash{50%{background:#ff2a2a}}
+
+/* meters */
+.vp-meters{display:flex;justify-content:space-between;align-items:center;margin:12px 4px;gap:12px;flex-wrap:wrap}
+.meter{font-family:'Courier New',monospace;background:#000;border:2px solid #333;border-radius:6px;
+  padding:6px 14px;min-width:120px;text-align:center}
+.meter .lbl{font-size:10px;color:#888;letter-spacing:2px}
+.meter .val{font-size:26px;font-weight:900;color:#ff7b00;text-shadow:0 0 10px rgba(255,120,0,.7);font-variant-numeric:tabular-nums}
+.meter.win .val{color:#ffd23a;text-shadow:0 0 14px rgba(255,210,60,.9)}
+
+/* cards row */
+.vp-cards{display:flex;gap:12px;justify-content:center;margin:14px 0}
+.vp-card{width:104px;height:150px;background:#f4f1e8;border:3px solid #111;border-radius:8px;position:relative;
+  display:flex;flex-direction:column;justify-content:space-between;padding:8px;font-family:Georgia,serif;
+  box-shadow:0 6px 0 #000;transition:transform .1s}
+.vp-card.back{background:repeating-linear-gradient(45deg,#20325a 0 10px,#16244a 10px 20px);border-color:#0a1430}
+.vp-card.back::after{content:"◆";position:absolute;inset:0;display:grid;place-items:center;color:#4a6bb0;font-size:40px}
+.vp-card .r{font-size:26px;font-weight:800;line-height:1}
+.vp-card .s{font-size:34px;text-align:center}
+.vp-card .r.bottom{align-self:flex-end;transform:rotate(180deg)}
+.vp-card.red{color:#c01818}.vp-card.black{color:#111}
+.vp-card.joker{color:#7a1fa2}
+.vp-card.flip{animation:vpflip .28s ease}
+@keyframes vpflip{0%{transform:scaleX(1)}50%{transform:scaleX(.05)}100%{transform:scaleX(1)}}
+.vp-card.held{box-shadow:0 0 0 4px #ffcf4a, 0 6px 0 #000;transform:translateY(-8px)}
+
+.hold-row{display:flex;gap:12px;justify-content:center;margin-bottom:14px}
+.hold-btn{width:104px;padding:12px 0;font-family:'Courier New',monospace;font-weight:900;font-size:15px;
+  letter-spacing:1px;border:3px solid #333;border-radius:8px;background:#15161c;color:#666;cursor:pointer;
+  box-shadow:0 5px 0 #000;transition:all .08s;text-transform:uppercase}
+.hold-btn.held{background:linear-gradient(180deg,#ffcf4a,#ff9d20);color:#101010;border-color:#ffcf4a;
+  box-shadow:0 5px 0 #7a4a00, 0 0 16px rgba(255,170,40,.6)}
+.hold-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #000}
+
+/* controls */
+.vp-controls{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:6px}
+.vp-btn{font-family:'Courier New',monospace;font-weight:900;letter-spacing:1px;text-transform:uppercase;
+  border:3px solid #333;border-radius:8px;padding:14px 22px;cursor:pointer;font-size:16px;
+  background:#15161c;color:#ffb020;box-shadow:0 5px 0 #000}
+.vp-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #000}
+.vp-btn.primary{background:linear-gradient(180deg,#ff3b3b,#b81414);color:#fff;border-color:#ff6b6b;
+  box-shadow:0 5px 0 #5a0808, 0 0 20px rgba(255,60,60,.5)}
+.vp-btn.locked{opacity:.5;pointer-events:none}
+.bet-display{font-family:'Courier New',monospace;color:#ffd76a;font-weight:800}
+.vp-banner{font-family:'Courier New',monospace;font-weight:900;text-align:center;font-size:20px;
+  color:#ffd23a;letter-spacing:2px;min-height:26px;margin:6px 0;text-shadow:0 0 12px rgba(255,210,60,.6)}
+.vp-title{font-family:'Courier New',monospace;color:#ff5252;text-align:center;font-weight:900;
+  letter-spacing:3px;font-size:15px;margin-bottom:8px}

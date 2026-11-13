@@ -1,0 +1,59 @@
+# Lucky Felt — Casino Suite
+#   docker compose up -d --build      # start
+#   docker compose logs -f            # watch logs
+#   docker compose down               # stop (bankroll volume is kept)
+#
+# Only port 8085 is published to the host. Node stays internal (3000) behind
+# Nginx. The SQLite bankroll lives on a named volume so it survives restarts.
+services:
+  casino:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: lucky-felt-casino:1.0.0
+    container_name: lucky-felt
+    restart: unless-stopped
+
+    # >>> The ONLY port exposed to the outside world <<<
+    ports:
+      - "8085:8085"
+
+    environment:
+      PORT: "3000"                      # internal Node port (not published)
+      DB_PATH: /app/data/casino.db
+      STARTING_BANKROLL: "500000"       # $5,000.00 in cents
+      VP_CREDIT_CENTS: "25"
+
+    volumes:
+      - casino-data:/app/data           # persistent bankroll / stats / history
+
+    networks:
+      - casino-net
+
+    # Drop Linux capabilities we don't need; app requires no privileged access.
+    security_opt:
+      - no-new-privileges:true
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8085/api/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  casino-data:
+    driver: local
+
+networks:
+  casino-net:
+    driver: bridge
+    # Isolated bridge: container reaches the internet and is reachable only on
+    # the published 8085. To additionally block LAN egress (RFC1918), run the
+    # optional docker/harden-egress.sh on the host (see README "Networking").

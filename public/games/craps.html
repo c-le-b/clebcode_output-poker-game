@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craps — Lucky Felt</title>
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/craps.css">
+</head>
+<body>
+<div class="stage">
+  <div class="subnav"><span class="title">🎲 Craps</span><span class="muted">True odds · Pass / Don't Pass / Come / Field / Place</span></div>
+  <div class="panel felt craps-felt" id="table">
+    <div class="point-puck" id="puck"><span class="txt">OFF</span></div>
+    <div class="dice-area" id="diceArea">
+      <div class="die" id="die1"></div><div class="die" id="die2"></div>
+    </div>
+
+    <div class="craps-board">
+      <div class="craps-row place-row" id="placeRow"></div>
+      <div class="craps-row mid-row">
+        <div class="zone" data-bet="come"><div class="zt">COME</div><div class="zp">during point</div><div class="za" id="za-come"></div></div>
+        <div class="zone" data-bet="field"><div class="zt">FIELD</div><div class="zp">2,3,4,9,10,11,12 · 2&12 pay 2:1</div><div class="za" id="za-field"></div></div>
+        <div class="zone" data-bet="dontCome"><div class="zt">DON'T COME</div><div class="zp">during point</div><div class="za" id="za-dontCome"></div></div>
+      </div>
+      <div class="craps-row line-row">
+        <div class="zone" data-bet="passLine"><div class="zt">PASS LINE</div><div class="zp">1:1 · come-out</div><div class="za" id="za-passLine"></div></div>
+        <div class="zone" data-bet="dontPass"><div class="zt">DON'T PASS</div><div class="zp">1:1 · come-out</div><div class="za" id="za-dontPass"></div></div>
+      </div>
+      <div class="craps-row line-row">
+        <div class="zone" data-bet="passOdds"><div class="zt">PASS ODDS</div><div class="zp">true odds</div><div class="za" id="za-passOdds"></div></div>
+        <div class="zone" data-bet="dontOdds"><div class="zt">DON'T ODDS</div><div class="zp">true odds</div><div class="za" id="za-dontOdds"></div></div>
+      </div>
+    </div>
+
+    <div class="roll-log" id="log"></div>
+
+    <div class="craps-controls">
+      <div class="chip-tray" id="chipTray"></div>
+      <div class="spacer" style="flex:1"></div>
+      <div class="total-bet">On table: <b id="onTable">$0.00</b></div>
+      <button class="btn" id="rollBtn">ROLL DICE</button>
+    </div>
+  </div>
+</div>
+<script src="/js/api.js"></script>
+<script src="/js/sound.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/chips.js"></script>
+<script src="/js/craps.js"></script>
+</body>
+</html>

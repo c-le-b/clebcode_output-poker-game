@@ -1,0 +1,35 @@
+/* shared table styles for blackjack / baccarat / craps */
+.table-stage{min-height:520px;padding:22px;display:flex;flex-direction:column;gap:18px;position:relative}
+.hand-row{display:flex;gap:12px;align-items:flex-end;min-height:120px;flex-wrap:wrap}
+.hand-area{display:flex;flex-direction:column;gap:8px;align-items:center}
+.hand-label{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.hand-cards{display:flex;gap:-20px}
+.hand-cards .card{margin-left:-26px}
+.hand-cards .card:first-child{margin-left:0}
+.hand-val{background:rgba(0,0,0,.55);border:1px solid var(--gold-2);border-radius:20px;
+  padding:3px 12px;font-weight:800;color:#eafff2;min-width:34px;text-align:center}
+.hand-val.bust{border-color:#e0553f;color:#ff9b8a}
+.hand-val.bj{border-color:#3fe08a;color:#c9ffe0;box-shadow:0 0 16px rgba(63,224,138,.4)}
+.hand.active{filter:drop-shadow(0 0 12px rgba(231,200,116,.5))}
+.hand.active .hand-label{animation:blink 1s steps(2) infinite}
+
+.seat{display:flex;flex-direction:column;align-items:center;gap:8px}
+.bet-spot{width:78px;height:78px;border-radius:50%;border:2px dashed rgba(231,200,116,.5);
+  display:grid;place-items:center;color:var(--muted);font-size:12px;position:relative}
+.bet-spot .stack{position:absolute;bottom:0}
+.spot-amt{font-weight:800;color:#eafff2}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.actions .btn{min-width:96px}
+.shoe-indicator{position:absolute;top:14px;right:16px;font-size:12px;color:var(--muted);
+  background:rgba(0,0,0,.4);padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.1)}
+.bottombar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.result-banner{font-size:22px;font-weight:800;text-align:center;min-height:30px;color:var(--gold)}
+
+/* chip stack visual */
+.stack{position:relative;width:56px;height:60px}
+.stack .disc{position:absolute;left:0;width:52px;height:12px;border-radius:50%;
+  background:repeating-conic-gradient(#fff 0 12deg,var(--c,#1f8a4c) 12deg 30deg);
+  box-shadow:0 2px 4px rgba(0,0,0,.5), inset 0 0 0 3px var(--c,#1f8a4c);
+  animation:chipLand .28s ease both}
+@keyframes chipLand{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}

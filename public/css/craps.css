@@ -1,0 +1,36 @@
+.craps-felt{padding:20px;position:relative}
+.point-puck{position:absolute;top:16px;left:50%;transform:translateX(-50%);
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:900;
+  background:#1c1c1c;color:#fff;border:4px solid #888;box-shadow:0 4px 12px rgba(0,0,0,.6);z-index:5;transition:left .5s, background .3s}
+.point-puck.on{background:#0e7a4e;border-color:#3fe08a;color:#fff}
+.point-puck .txt{font-size:12px;letter-spacing:1px}
+
+.dice-area{display:flex;gap:18px;justify-content:center;align-items:center;min-height:110px;margin:20px 0}
+.die{width:64px;height:64px;border-radius:12px;background:linear-gradient(150deg,#fff,#e6e6e6);
+  position:relative;box-shadow:0 6px 14px rgba(0,0,0,.5), inset 0 -4px 6px rgba(0,0,0,.15);
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:8px}
+.die .pip{width:11px;height:11px;border-radius:50%;background:#1a1a1a;align-self:center;justify-self:center}
+.die.rolling{animation:tumble .12s linear infinite}
+@keyframes tumble{
+  0%{transform:rotateX(0) rotateY(0) rotateZ(0)}
+  25%{transform:rotateX(90deg) rotateY(45deg) rotateZ(20deg)}
+  50%{transform:rotateX(180deg) rotateY(120deg) rotateZ(-15deg)}
+  75%{transform:rotateX(270deg) rotateY(200deg) rotateZ(25deg)}
+  100%{transform:rotateX(360deg) rotateY(360deg) rotateZ(0)}}
+
+.craps-board{display:grid;gap:8px;max-width:920px;margin:0 auto}
+.craps-row{display:grid;gap:8px}
+.zone{border:2px solid rgba(231,200,116,.4);border-radius:10px;padding:12px 8px;text-align:center;
+  cursor:pointer;background:rgba(0,0,0,.22);position:relative;transition:box-shadow .1s;min-height:56px}
+.zone:hover{box-shadow:0 0 0 2px var(--gold)}
+.zone.disabled{opacity:.4;pointer-events:none}
+.zone .zt{font-weight:800;font-size:14px;letter-spacing:.5px}
+.zone .zp{font-size:10px;color:var(--muted)}
+.zone .za{position:absolute;top:4px;right:6px;font-size:11px;font-weight:800;color:#ffd76a}
+.zone.win{animation:cellWin 1.2s ease}
+.line-row{grid-template-columns:1fr 1fr}
+.place-row{grid-template-columns:repeat(6,1fr)}
+.mid-row{grid-template-columns:1fr 1fr 1fr}
+.roll-log{max-height:90px;overflow:auto;font-size:12px;color:var(--muted);margin-top:8px;
+  background:rgba(0,0,0,.25);border-radius:8px;padding:8px}
+.craps-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Poker — Lucky Felt</title>
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/videopoker.css">
+</head>
+<body class="vp">
+<div class="stage">
+  <div class="subnav"><span class="title" style="font-family:'Courier New',monospace;color:#ff5252">🕹️ VIDEO POKER</span></div>
+
+  <div class="vp-cabinet">
+    <div class="vp-select" id="variantSelect">
+      <button data-variant="jacksOrBetter" class="active">Jacks or Better</button>
+      <button data-variant="deucesWild">Deuces Wild</button>
+      <button data-variant="jokerPoker">Joker Poker</button>
+    </div>
+
+    <div class="vp-screen">
+      <div class="vp-title" id="ptTitle">JACKS OR BETTER</div>
+      <table class="paytable" id="paytable"></table>
+
+      <div class="vp-banner" id="banner"></div>
+
+      <div class="vp-cards" id="cards"></div>
+      <div class="hold-row" id="holds"></div>
+
+      <div class="vp-meters">
+        <div class="meter"><div class="lbl">CREDITS</div><div class="val" id="credits">0</div></div>
+        <div class="meter"><div class="lbl">BET</div><div class="val" id="betVal">1</div></div>
+        <div class="meter win" id="winMeter"><div class="lbl">WIN</div><div class="val" id="winVal">0</div></div>
+      </div>
+
+      <div class="vp-controls">
+        <button class="vp-btn" id="betOne">BET ONE</button>
+        <button class="vp-btn" id="betMax">BET MAX</button>
+        <button class="vp-btn primary" id="dealDraw">DEAL</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/js/api.js"></script>
+<script src="/js/sound.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/videopoker.js"></script>
+</body>
+</html>

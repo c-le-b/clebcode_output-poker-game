@@ -1,0 +1,183 @@
+/* ============ Casino Suite — shared theme ============ */
+:root{
+  --felt-1:#0b5d3b; --felt-2:#063d27;
+  --wood:#3b2415; --wood-light:#5a3a22;
+  --gold:#e7c874; --gold-2:#c9a24a; --gold-glow:rgba(231,200,116,.55);
+  --red:#c0392b; --red-2:#e74c3c; --black:#1a1a1a;
+  --ink:#0a0f0c; --panel:#111a15; --panel-2:#0c1310;
+  --text:#f5f3ea; --muted:#9fb0a5;
+  --shadow:0 12px 40px rgba(0,0,0,.55);
+  --chip-shadow:0 4px 10px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #16241c 0%, #0a120d 55%, #050807 100%);
+  min-height:100vh; overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.hidden{display:none !important}
+
+/* ---------- Header / HUD ---------- */
+.hud{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;gap:16px;
+  padding:10px 18px;
+  background:linear-gradient(180deg,rgba(8,14,10,.96),rgba(8,14,10,.82));
+  border-bottom:1px solid rgba(231,200,116,.22);
+  backdrop-filter:blur(8px);
+}
+.hud .brand{
+  font-weight:800;letter-spacing:.5px;font-size:20px;
+  color:var(--gold);text-shadow:0 0 18px var(--gold-glow);
+  display:flex;align-items:center;gap:8px;
+}
+.hud .brand .chip-ico{width:26px;height:26px}
+.hud .spacer{flex:1}
+.hud .balance-wrap{
+  display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;
+}
+.hud .balance-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.hud .balance{
+  font-size:22px;font-weight:800;color:#eafff2;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 0 14px rgba(120,255,180,.25);
+}
+.hud .balance.pending{opacity:.55}
+.hud .player-name{font-size:13px;color:var(--muted)}
+.hud button, .btn{
+  cursor:pointer;border:none;border-radius:10px;
+  padding:9px 14px;font-weight:700;color:#12210f;
+  background:linear-gradient(180deg,var(--gold),var(--gold-2));
+  box-shadow:0 4px 14px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .08s ease, filter .15s ease;
+}
+.hud button:hover,.btn:hover{filter:brightness(1.08)}
+.hud button:active,.btn:active{transform:translateY(1px)}
+.icon-btn{
+  background:rgba(255,255,255,.06);color:var(--text);
+  border:1px solid rgba(255,255,255,.12);
+  width:40px;height:40px;border-radius:10px;font-size:18px;
+  display:grid;place-items:center;padding:0;
+}
+.icon-btn.active{color:var(--gold);border-color:var(--gold-2)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-2);box-shadow:none}
+.btn.red{background:linear-gradient(180deg,var(--red-2),var(--red));color:#fff}
+
+/* ---------- Chips ---------- */
+.chip{
+  --c:#c0392b;
+  width:58px;height:58px;border-radius:50%;position:relative;
+  background:
+    repeating-conic-gradient(#fff 0 12deg, var(--c) 12deg 30deg);
+  box-shadow:var(--chip-shadow), inset 0 0 0 5px var(--c), inset 0 0 0 7px rgba(255,255,255,.85);
+  display:grid;place-items:center;cursor:pointer;user-select:none;
+  transition:transform .1s ease, box-shadow .1s ease;
+  border:2px solid rgba(0,0,0,.25);
+}
+.chip .val{
+  font-weight:800;font-size:15px;color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.6);
+  background:var(--c);width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;border:2px dashed rgba(255,255,255,.7);
+}
+.chip:hover{transform:translateY(-4px) scale(1.04)}
+.chip.selected{box-shadow:var(--chip-shadow), 0 0 0 3px var(--gold), inset 0 0 0 5px var(--c), inset 0 0 0 7px rgba(255,255,255,.85); transform:translateY(-6px) scale(1.06)}
+.chip.c5{--c:#4a5568}.chip.c25{--c:#1f8a4c}.chip.c100{--c:#2b3a67}
+.chip.c500{--c:#7d2ea6}.chip.c1000{--c:#b8860b}
+
+.chip-tray{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+
+/* flying chip animation element */
+.fly-chip{position:fixed;width:44px;height:44px;border-radius:50%;z-index:200;pointer-events:none;
+  background:repeating-conic-gradient(#fff 0 12deg, var(--c,#c0392b) 12deg 30deg);
+  box-shadow:var(--chip-shadow), inset 0 0 0 4px var(--c,#c0392b);}
+
+/* ---------- Panels ---------- */
+.stage{max-width:1200px;margin:0 auto;padding:18px}
+.panel{background:linear-gradient(180deg,var(--panel),var(--panel-2));
+  border:1px solid rgba(231,200,116,.18);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.felt{
+  background:
+    radial-gradient(120% 90% at 50% 0%, #0e7a4e 0%, #0b5d3b 45%, #073c27 100%);
+  border-radius:18px;position:relative;overflow:hidden;
+  box-shadow:inset 0 0 120px rgba(0,0,0,.55), var(--shadow);
+  border:10px solid #2b1a10;
+  background-clip:padding-box;
+}
+.felt::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 100% at 50% 40%,transparent 55%,rgba(0,0,0,.45) 100%)}
+
+/* ---------- Cards (3D flip) ---------- */
+.card{
+  width:78px;height:112px;border-radius:9px;position:relative;
+  perspective:800px;flex:0 0 auto;
+}
+.card .inner{
+  position:absolute;inset:0;transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1);
+}
+.card.faceup .inner{transform:rotateY(180deg)}
+.card .face,.card .back{
+  position:absolute;inset:0;border-radius:9px;backface-visibility:hidden;
+  display:grid;box-shadow:0 6px 14px rgba(0,0,0,.5);
+}
+.card .back{
+  background:
+    repeating-linear-gradient(45deg,#7a1020 0 8px,#5e0c18 8px 16px),
+    radial-gradient(circle at 50% 50%, #b3324a 0 30%, transparent 31%);
+  border:3px solid #f4e7c9;
+  transform:rotateY(0deg);
+}
+.card .back::after{content:"♠";position:absolute;inset:0;display:grid;place-items:center;
+  font-size:34px;color:rgba(244,231,201,.85)}
+.card .face{
+  background:linear-gradient(180deg,#fff,#f1f1ec);border:2px solid #d8d8cf;
+  transform:rotateY(180deg);
+  grid-template-areas:"tl . " ". . " ". br";padding:6px;
+}
+.card .face .corner{font-weight:800;font-size:16px;line-height:1;display:flex;flex-direction:column;align-items:center}
+.card .face .tl{grid-area:tl;justify-self:start}
+.card .face .br{grid-area:br;justify-self:end;transform:rotate(180deg)}
+.card .face .pip{grid-area:2/1/3/3;place-self:center;font-size:40px}
+.card.red-suit .face{color:#c0392b}
+.card.black-suit .face{color:#161616}
+.card.dealing{animation:dealIn .45s ease both}
+@keyframes dealIn{from{transform:translateY(-220px) translateX(120px) rotate(18deg);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- Toasts ---------- */
+.toast-wrap{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:10px;align-items:center}
+.toast{padding:12px 20px;border-radius:12px;font-weight:700;box-shadow:var(--shadow);
+  animation:toastIn .25s ease, toastOut .35s ease forwards;animation-delay:0s,2.4s;
+  background:linear-gradient(180deg,#182b20,#0f1c15);border:1px solid rgba(231,200,116,.3);color:#eafff2}
+.toast.win{border-color:#3fe08a;color:#c9ffe0;box-shadow:0 0 30px rgba(63,224,138,.35)}
+.toast.lose{border-color:#e0553f;color:#ffd6cd}
+@keyframes toastIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-12px)}}
+
+/* ---------- Modal ---------- */
+.modal-bg{position:fixed;inset:0;background:rgba(3,6,4,.7);backdrop-filter:blur(4px);z-index:400;display:grid;place-items:center}
+.modal{background:linear-gradient(180deg,#12201a,#0b1510);border:1px solid rgba(231,200,116,.3);
+  border-radius:16px;padding:26px;max-width:440px;width:92%;box-shadow:var(--shadow);text-align:center}
+.modal h3{margin:.2em 0 .4em;color:var(--gold)}
+.modal .row{display:flex;gap:10px;justify-content:center;margin-top:18px}
+
+/* ---------- Win celebration ---------- */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:250;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:10px;height:16px;opacity:.95;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.glow-pulse{animation:glowPulse 1s ease}
+@keyframes glowPulse{0%{box-shadow:0 0 0 rgba(63,224,138,0)}50%{box-shadow:0 0 60px rgba(63,224,138,.7)}100%{box-shadow:0 0 0 rgba(63,224,138,0)}}
+
+/* ---------- Bet controls lock ---------- */
+.locked{pointer-events:none;filter:saturate(.6) brightness(.85)}
+.pending-badge{font-size:12px;color:var(--gold);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.3}}
+
+.subnav{display:flex;gap:10px;align-items:center;margin:6px 0 14px}
+.subnav .title{font-size:26px;font-weight:800;color:var(--gold);text-shadow:0 0 18px var(--gold-glow)}
+.muted{color:var(--muted)}
+.tabular{font-variant-numeric:tabular-nums}

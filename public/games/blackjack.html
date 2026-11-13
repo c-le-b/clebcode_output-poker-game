@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackjack — Lucky Felt</title>
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/table.css">
+</head>
+<body>
+<div class="stage">
+  <div class="subnav"><span class="title">🂡 Blackjack</span><span class="muted">6-deck shoe · Blackjack pays 3:2 · Dealer stands soft 17</span></div>
+  <div class="panel felt table-stage" id="table">
+    <div class="shoe-indicator" id="shoe">Shoe: fresh</div>
+
+    <div class="hand-area">
+      <div class="hand-label">Dealer</div>
+      <div class="hand-row" id="dealer"></div>
+      <div class="hand-val" id="dealerVal"></div>
+    </div>
+
+    <div class="result-banner" id="banner"></div>
+
+    <div class="hand-area">
+      <div class="hand-label">Player</div>
+      <div class="hand-row" id="player" style="justify-content:center"></div>
+    </div>
+
+    <div class="actions" id="actions"></div>
+
+    <div class="bottombar">
+      <div class="chip-tray" id="chipTray"></div>
+      <div class="seat">
+        <div class="bet-spot" id="betSpot"><span id="betAmt" class="spot-amt">$0</span></div>
+      </div>
+      <div class="spacer" style="flex:1"></div>
+      <button class="btn ghost" id="clearBet">Clear</button>
+      <button class="btn" id="dealBtn">DEAL</button>
+    </div>
+  </div>
+</div>
+<script src="/js/api.js"></script>
+<script src="/js/sound.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/chips.js"></script>
+<script src="/js/blackjack.js"></script>
+</body>
+</html>
